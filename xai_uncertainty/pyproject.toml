@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xai-uncertainty"
+version = "0.1.0"
+description = "Explainability (SHAP, LIME, Integrated Gradients) and uncertainty (deep ensembles, MC dropout, conformal) on UCI Adult"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Harsh Raj" }]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "torch",
+    "shap",
+    "lime",
+    "captum",
+]
+
+[project.optional-dependencies]
+tabpfn = ["tabpfn"]
+plots = ["matplotlib"]
+test = ["pytest"]
+
+[project.scripts]
+xai-uncertainty = "xai_uncertainty.run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

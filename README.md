@@ -267,3 +267,15 @@ Built with ❤️ using Python, Streamlit, Plotly, Pandas, and Groq AI.
 See [`fairness_ab/`](fairness_ab/README.md): a bias audit with two from-scratch mitigations and an A/B testing toolkit, run on UCI Adult.
 
 See also [`unsup_loss/`](unsup_loss/README.md): PCA, k-means with stability checks, autoencoder vs IsolationForest anomaly detection, and a PyTorch loss-function comparison.
+
+## Explainability and uncertainty
+
+See [`xai_uncertainty/`](xai_uncertainty/README.md), an installable module run on the same UCI Adult splits as
+`fairness_ab/`:
+- **SHAP (Tree and Kernel), LIME and Integrated Gradients (Captum)**, compared on GBM and a PyTorch MLP. SHAP and IG
+  agree (Spearman 0.98) but LIME does not (0.55-0.58 on the same model). Through Tree SHAP, 62% of the GBM's
+  female-male gap in predicted log-odds (1.12 of 1.81) comes from marital status, a sex proxy.
+- **Deep ensemble, MC dropout and split-conformal prediction**: ECE < 0.01 for all models, 90.3% conformal coverage
+  at a 90% target, and entropy flags errors with AUROC 0.84-0.86. Coverage is 88% for men and 95% for women.
+- **TabPFN v2 baseline**: with 3,000 training rows it matches GBM and the MLP on accuracy and is better calibrated, but
+  GBM trained on the full split is 1.9 points more accurate.

@@ -1,0 +1,405 @@
+{
+ "split_seed": 0,
+ "n_test": 14652,
+ "n_explained": 200,
+ "env": {
+  "libraries": {
+   "numpy": "2.4.6",
+   "scikit-learn": "1.9.1",
+   "torch": "2.16.0+cpu",
+   "shap": "0.51.0",
+   "lime": "0.2.0.1",
+   "captum": "0.9.0",
+   "tabpfn": "10.5.0"
+  },
+  "timestamp": "2026-12-18T19:08:03"
+ },
+ "test_accuracy": {
+  "GBM": 0.8699153699153699,
+  "MLP": 0.858039858039858
+ },
+ "tree_shap_additivity_max_abs_error": 2.4868995751603507e-14,
+ "ig_max_convergence_delta": 0.010579586029052734,
+ "kernel_shap": {
+  "background_rows": 50,
+  "nsamples": 500
+ },
+ "seconds": {
+  "tree_shap": 71.44777690000046,
+  "gbm_kernel_shap": 176.049669,
+  "gbm_lime": 41.28635629999917,
+  "mlp_kernel_shap": 40.76927109999815,
+  "mlp_lime": 18.219983999999386,
+  "mlp_ig": 2.9119046999985585
+ },
+ "features": [
+  "age",
+  "fnlwgt",
+  "education_num",
+  "capital_gain",
+  "capital_loss",
+  "hours_per_week",
+  "workclass",
+  "education",
+  "marital_status",
+  "occupation",
+  "relationship",
+  "race",
+  "native_country"
+ ],
+ "global_importance": {
+  "GBM TreeSHAP": [
+   0.77668278660693,
+   0.08735544481400341,
+   0.41929172897262157,
+   0.507429498757175,
+   0.1352118828298625,
+   0.2619884883209548,
+   0.04918203724126611,
+   0.03862049038047971,
+   1.3168509242466582,
+   0.29101533411139935,
+   0.1371494116610592,
+   0.06168910810510085,
+   0.047974278557409475
+  ],
+  "GBM KernelSHAP": [
+   0.7465824868013597,
+   0.07964625688110662,
+   0.43726078081911524,
+   0.3094001509419988,
+   0.18416885865996024,
+   0.29655861350717394,
+   0.04210773547690356,
+   0.025940087279157933,
+   1.1844381614713286,
+   0.3077843748804309,
+   0.14162721989825114,
+   0.04979793930060519,
+   0.0472104075443653
+  ],
+  "GBM LIME": [
+   0.0219498777785975,
+   0.0068814760150914984,
+   0.031811913218063814,
+   0.7662077844128785,
+   0.07122914529916136,
+   0.02255635823173234,
+   0.00719503934266804,
+   0.009924054745599688,
+   0.04280398839239008,
+   0.013635232394355039,
+   0.007148279856035269,
+   0.008527758711270683,
+   0.015334217425856698
+  ],
+  "MLP KernelSHAP": [
+   0.6915035233628032,
+   0.02426895157878277,
+   0.4092398940195075,
+   0.19204169578609925,
+   0.1373129790811855,
+   0.39805947894672067,
+   0.08701063240885619,
+   0.1550612960771851,
+   0.7283606436956105,
+   0.45052032364109545,
+   0.5268564814091686,
+   0.060243258313004616,
+   0.054949779378964274
+  ],
+  "MLP LIME": [
+   0.07529923328909212,
+   0.01036200344897221,
+   0.08199818100567625,
+   0.6358085800834841,
+   0.14299202031369926,
+   0.0963518914266063,
+   0.013675998509857385,
+   0.01949057681153016,
+   0.11065087746007178,
+   0.04595107291959314,
+   0.07267692572265547,
+   0.0271518413128823,
+   0.034877393524346864
+  ],
+  "MLP IntegratedGradients": [
+   0.8397169709205627,
+   0.05141375958919525,
+   0.4311038553714752,
+   0.4262228012084961,
+   0.11311598867177963,
+   0.4041546881198883,
+   0.12008272111415863,
+   0.17907020449638367,
+   0.8516132235527039,
+   0.5250071287155151,
+   0.6224088668823242,
+   0.08788751810789108,
+   0.09039493650197983
+  ]
+ },
+ "ranking": {
+  "GBM TreeSHAP": [
+   "marital_status",
+   "age",
+   "capital_gain",
+   "education_num",
+   "occupation",
+   "hours_per_week",
+   "relationship",
+   "capital_loss",
+   "fnlwgt",
+   "race",
+   "workclass",
+   "native_country",
+   "education"
+  ],
+  "GBM KernelSHAP": [
+   "marital_status",
+   "age",
+   "education_num",
+   "capital_gain",
+   "occupation",
+   "hours_per_week",
+   "capital_loss",
+   "relationship",
+   "fnlwgt",
+   "race",
+   "native_country",
+   "workclass",
+   "education"
+  ],
+  "GBM LIME": [
+   "capital_gain",
+   "capital_loss",
+   "marital_status",
+   "education_num",
+   "hours_per_week",
+   "age",
+   "native_country",
+   "occupation",
+   "education",
+   "race",
+   "workclass",
+   "relationship",
+   "fnlwgt"
+  ],
+  "MLP KernelSHAP": [
+   "marital_status",
+   "age",
+   "relationship",
+   "occupation",
+   "education_num",
+   "hours_per_week",
+   "capital_gain",
+   "education",
+   "capital_loss",
+   "workclass",
+   "race",
+   "native_country",
+   "fnlwgt"
+  ],
+  "MLP LIME": [
+   "capital_gain",
+   "capital_loss",
+   "marital_status",
+   "hours_per_week",
+   "education_num",
+   "age",
+   "relationship",
+   "occupation",
+   "native_country",
+   "race",
+   "education",
+   "workclass",
+   "fnlwgt"
+  ],
+  "MLP IntegratedGradients": [
+   "marital_status",
+   "age",
+   "relationship",
+   "occupation",
+   "education_num",
+   "capital_gain",
+   "hours_per_week",
+   "education",
+   "workclass",
+   "capital_loss",
+   "native_country",
+   "race",
+   "fnlwgt"
+  ]
+ },
+ "agreement": {
+  "GBM TreeSHAP vs GBM KernelSHAP": {
+   "spearman": 0.9835164835164836,
+   "top3_overlap": 0.6666666666666666,
+   "top5_overlap": 1.0
+  },
+  "GBM TreeSHAP vs GBM LIME": {
+   "spearman": 0.5824175824175823,
+   "top3_overlap": 0.6666666666666666,
+   "top5_overlap": 0.6
+  },
+  "GBM TreeSHAP vs MLP KernelSHAP": {
+   "spearman": 0.7857142857142857,
+   "top3_overlap": 0.6666666666666666,
+   "top5_overlap": 0.8
+  },
+  "GBM TreeSHAP vs MLP LIME": {
+   "spearman": 0.7142857142857143,
+   "top3_overlap": 0.6666666666666666,
+   "top5_overlap": 0.6
+  },
+  "GBM TreeSHAP vs MLP IntegratedGradients": {
+   "spearman": 0.7747252747252747,
+   "top3_overlap": 0.6666666666666666,
+   "top5_overlap": 0.8
+  },
+  "GBM KernelSHAP vs GBM LIME": {
+   "spearman": 0.6428571428571429,
+   "top3_overlap": 0.3333333333333333,
+   "top5_overlap": 0.6
+  },
+  "GBM KernelSHAP vs MLP KernelSHAP": {
+   "spearman": 0.7527472527472527,
+   "top3_overlap": 0.6666666666666666,
+   "top5_overlap": 0.8
+  },
+  "GBM KernelSHAP vs MLP LIME": {
+   "spearman": 0.7362637362637362,
+   "top3_overlap": 0.3333333333333333,
+   "top5_overlap": 0.6
+  },
+  "GBM KernelSHAP vs MLP IntegratedGradients": {
+   "spearman": 0.7307692307692307,
+   "top3_overlap": 0.6666666666666666,
+   "top5_overlap": 0.8
+  },
+  "GBM LIME vs MLP KernelSHAP": {
+   "spearman": 0.3626373626373627,
+   "top3_overlap": 0.3333333333333333,
+   "top5_overlap": 0.4
+  },
+  "GBM LIME vs MLP LIME": {
+   "spearman": 0.901098901098901,
+   "top3_overlap": 1.0,
+   "top5_overlap": 1.0
+  },
+  "GBM LIME vs MLP IntegratedGradients": {
+   "spearman": 0.3516483516483516,
+   "top3_overlap": 0.3333333333333333,
+   "top5_overlap": 0.4
+  },
+  "MLP KernelSHAP vs MLP LIME": {
+   "spearman": 0.5494505494505494,
+   "top3_overlap": 0.3333333333333333,
+   "top5_overlap": 0.4
+  },
+  "MLP KernelSHAP vs MLP IntegratedGradients": {
+   "spearman": 0.9835164835164836,
+   "top3_overlap": 1.0,
+   "top5_overlap": 1.0
+  },
+  "MLP LIME vs MLP IntegratedGradients": {
+   "spearman": 0.5164835164835164,
+   "top3_overlap": 0.3333333333333333,
+   "top5_overlap": 0.4
+  }
+ },
+ "instance_top3_jaccard": {
+  "GBM TreeSHAP vs GBM KernelSHAP": 0.8395,
+  "GBM TreeSHAP vs GBM LIME": 0.25850000000000006,
+  "GBM TreeSHAP vs MLP KernelSHAP": 0.562,
+  "GBM TreeSHAP vs MLP LIME": 0.25650000000000006,
+  "GBM TreeSHAP vs MLP IntegratedGradients": 0.565,
+  "GBM KernelSHAP vs GBM LIME": 0.22800000000000004,
+  "GBM KernelSHAP vs MLP KernelSHAP": 0.5690000000000001,
+  "GBM KernelSHAP vs MLP LIME": 0.231,
+  "GBM KernelSHAP vs MLP IntegratedGradients": 0.5575,
+  "GBM LIME vs MLP KernelSHAP": 0.19450000000000003,
+  "GBM LIME vs MLP LIME": 0.763,
+  "GBM LIME vs MLP IntegratedGradients": 0.22050000000000003,
+  "MLP KernelSHAP vs MLP LIME": 0.21400000000000002,
+  "MLP KernelSHAP vs MLP IntegratedGradients": 0.7240000000000001,
+  "MLP LIME vs MLP IntegratedGradients": 0.2325
+ },
+ "fairness_link": {
+  "proxy_auroc_for_sex": {
+   "age": 0.5613268504752329,
+   "fnlwgt": 0.5143075294993509,
+   "education_num": 0.5038582426943045,
+   "capital_gain": 0.520311378137863,
+   "capital_loss": 0.5082772535289829,
+   "hours_per_week": 0.6524278686346304,
+   "workclass": 0.5680615879259178,
+   "education": 0.5508672734750749,
+   "marital_status": 0.7494847461841581,
+   "occupation": 0.7464142891654588,
+   "relationship": 0.8627067498086287,
+   "race": 0.5361793761482143,
+   "native_country": 0.5133941717812455
+  },
+  "importance_share": {
+   "GBM TreeSHAP": {
+    "marital_status": 0.31881602765030764,
+    "relationship": 0.033204541087572266,
+    "race": 0.014935233771134714
+   },
+   "GBM KernelSHAP": {
+    "marital_status": 0.30744479368089267,
+    "relationship": 0.036762199005076775,
+    "race": 0.01292605867662158
+   },
+   "GBM LIME": {
+    "marital_status": 0.04175163322364317,
+    "relationship": 0.006972536203710442,
+    "race": 0.008318099955283643
+   },
+   "MLP KernelSHAP": {
+    "marital_status": 0.18602320595905208,
+    "relationship": 0.13455907125179273,
+    "race": 0.015386119700184966
+   },
+   "MLP LIME": {
+    "marital_status": 0.08092734749076225,
+    "relationship": 0.05315412726519052,
+    "race": 0.019858193151107748
+   },
+   "MLP IntegratedGradients": {
+    "marital_status": 0.1795821636915207,
+    "relationship": 0.13124917447566986,
+    "race": 0.018533097580075264
+   }
+  },
+  "female_minus_male_mean_margin_gbm": -1.8126342191956564,
+  "gap_by_feature_treeshap_full_test": {
+   "age": -0.24882575964471548,
+   "fnlwgt": 0.0008913591503134726,
+   "education_num": 0.0025235636535379177,
+   "capital_gain": -0.16326030976856412,
+   "capital_loss": -0.015796251246320763,
+   "hours_per_week": -0.18961437827460303,
+   "workclass": -0.010139072131127675,
+   "education": 0.00014198928179874452,
+   "marital_status": -1.1189885997488962,
+   "occupation": -0.027415393233903202,
+   "relationship": -0.0224589699129443,
+   "race": -0.019261456882789976,
+   "native_country": -0.00043094043744088006
+  },
+  "race_counterfactual_set_white": {
+   "GBM": {
+    "mean_abs_dp_nonwhite_rows": 0.023096439199424,
+    "frac_decisions_flipped_nonwhite_rows": 0.02017832003754106,
+    "n_nonwhite": 2131
+   },
+   "MLP": {
+    "mean_abs_dp_nonwhite_rows": 0.02113388292491436,
+    "frac_decisions_flipped_nonwhite_rows": 0.020647583294228063,
+    "n_nonwhite": 2131
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+name: xai-uncertainty
+on:
+  push:
+    paths: ["xai_uncertainty/**", ".github/workflows/xai-uncertainty.yml"]
+  pull_request:
+    paths: ["xai_uncertainty/**", ".github/workflows/xai-uncertainty.yml"]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e "xai_uncertainty[test,plots]"
+      - run: bash fairness_ab/download.sh
+      - run: python -m pytest xai_uncertainty/tests -q
+      - name: smoke run on real Adult rows (400-row subsample)
+        run: python -m xai_uncertainty.run --part xai --smoke && python -m xai_uncertainty.run --part uncertainty --smoke

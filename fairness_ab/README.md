@@ -50,6 +50,14 @@ Base R, no packages. It re-derives the two-proportion z-test (`prop.test`), the 
 `results/ab_results.json`. All match: z-test p = 0.0443, McNemar p = 4.5e-19 (both implementations), sample sizes
 14,751 and 3,841 per arm. The bootstrap CI and the peeking simulation are not re-implemented in R.
 
+## R Markdown reproduction (`r/ab_reproduction.Rmd`, tidyverse)
+
+A full re-implementation of `ab_results.json` in R: z-test and CI, sample sizes (same formula, plus `power.prop.test` for reference), accuracies and McNemar from the per-row predictions (`results/offline_predictions.csv`, written by `python -m fairness_ab.export_predictions`), the paired bootstrap, and the peeking simulation. Rendered report: [`r/ab_reproduction.md`](r/ab_reproduction.md), all values in [`r/r_results.json`](r/r_results.json). **20 of 20 checks match.** Deterministic values agree within 1e-12 (exact for the integer counts). R's own random draws give a bootstrap CI of [+1.43, +2.23] points vs Python's [+1.45, +2.25] (tolerance 0.1 points), and peeking false-positive rates of 4.6% / 19.2% / 2.3% vs 4.9% / 19.7% / 2.5% (tolerance: 4 Monte Carlo standard errors). Rendered in CI (`r-markdown` job), and the render fails if any check fails.
+
+```bash
+Rscript -e 'rmarkdown::render("fairness_ab/r/ab_reproduction.Rmd")'   # needs tidyverse, rmarkdown, pandoc
+```
+
 ## Limits
 - No real online experiment was run; the A/B section is statistical tooling plus an offline comparison.
 - Single dataset, single sensitive attribute, linear baseline; no intersectional (sex x race) analysis.

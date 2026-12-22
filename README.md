@@ -266,6 +266,12 @@ Built with ❤️ using Python, Streamlit, Plotly, Pandas, and Groq AI.
 
 See [`fairness_ab/`](fairness_ab/README.md): a bias audit with two from-scratch mitigations and an A/B testing toolkit, run on UCI Adult.
 
+**A/B results reproduced in R (tidyverse + R Markdown):** [`fairness_ab/r/ab_reproduction.md`](fairness_ab/r/ab_reproduction.md) re-implements the toolkit's z-test, confidence interval, sample sizes, model accuracies, McNemar test, paired bootstrap and peeking simulation in R, and checks each number against the Python results. **20 of 20 checks match:** the deterministic numbers agree to about 1e-12, and the bootstrap and simulation numbers agree within their stated Monte Carlo tolerance. The rendered report is the output of a CI run (`fairness-ab` workflow, R 4.6.2), and the render fails on any mismatch.
+
+## BI dashboard (MicroLearn product analytics, simulated data)
+
+A Looker Studio dashboard built on the MicroLearn product-analytics extracts ([data](https://github.com/HxrshRaj/microlearn/tree/main/analysis/data/bi), [build guide](https://github.com/HxrshRaj/microlearn/blob/main/docs/analytics/bi-dashboard.md)). **The data is SIMULATED** (600 synthetic learners). **Dashboard link: not published yet**, since it has to be created from the owner's Google account. It will be linked here once it's live.
+
 See also [`unsup_loss/`](unsup_loss/README.md): PCA, k-means with stability checks, autoencoder vs IsolationForest anomaly detection, and a PyTorch loss-function comparison.
 
 ## Explainability and uncertainty

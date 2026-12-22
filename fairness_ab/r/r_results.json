@@ -1,0 +1,182 @@
+[
+  {
+    "metric": "z-test: difference",
+    "python": 0.015,
+    "r": 0.015,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "z-test: z",
+    "python": 2.01126106635285,
+    "r": 2.01126106635285,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "z-test: p-value",
+    "python": 0.0442978885915797,
+    "r": 0.0442978885915797,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "z-test: 95% CI low",
+    "python": 0.000386270109483902,
+    "r": 0.000386270109483906,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 3.46944695195361e-18,
+    "match": true
+  },
+  {
+    "metric": "z-test: 95% CI high",
+    "python": 0.0296137298905161,
+    "r": 0.0296137298905161,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 3.46944695195361e-18,
+    "match": true
+  },
+  {
+    "metric": "z-test: p-value via prop.test",
+    "python": 0.0442978885915797,
+    "r": 0.0442978885915799,
+    "tolerance": 1e-09,
+    "kind": "exact",
+    "abs_diff": 2.0122792321331e-16,
+    "match": true
+  },
+  {
+    "metric": "sample size, +1 pt",
+    "python": 14751,
+    "r": 14751,
+    "tolerance": 0,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "sample size, +2 pt",
+    "python": 3841,
+    "r": 3841,
+    "tolerance": 0,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "test rows",
+    "python": 14652,
+    "r": 14652,
+    "tolerance": 0,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "accuracy A (logreg)",
+    "python": 0.849440349440349,
+    "r": 0.849440349440349,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "accuracy B (gradient boosting)",
+    "python": 0.867867867867868,
+    "r": 0.867867867867868,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "observed accuracy difference",
+    "python": 0.0184275184275184,
+    "r": 0.0184275184275184,
+    "tolerance": 1e-12,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "McNemar: A right, B wrong",
+    "python": 326,
+    "r": 326,
+    "tolerance": 0,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "McNemar: A wrong, B right",
+    "python": 596,
+    "r": 596,
+    "tolerance": 0,
+    "kind": "exact",
+    "abs_diff": 0,
+    "match": true
+  },
+  {
+    "metric": "McNemar exact p-value (log10)",
+    "python": -18.3433931962963,
+    "r": -18.3433931962963,
+    "tolerance": 1e-06,
+    "kind": "exact",
+    "abs_diff": 1.06581410364015e-14,
+    "match": true
+  },
+  {
+    "metric": "bootstrap 95% CI low",
+    "python": 0.0144690144690145,
+    "r": 0.0143325143325144,
+    "tolerance": 0.001,
+    "kind": "monte carlo",
+    "abs_diff": 0.000136500136500132,
+    "match": true
+  },
+  {
+    "metric": "bootstrap 95% CI high",
+    "python": 0.0225225225225225,
+    "r": 0.0223194785694786,
+    "tolerance": 0.001,
+    "kind": "monte carlo",
+    "abs_diff": 0.000203043953043949,
+    "match": true
+  },
+  {
+    "metric": "peeking: single look at the end",
+    "python": 0.0485,
+    "r": 0.0455,
+    "tolerance": 0.0192141093990848,
+    "kind": "monte carlo",
+    "abs_diff": 0.003,
+    "match": true
+  },
+  {
+    "metric": "peeking: stop at first p < 0.05",
+    "python": 0.19675,
+    "r": 0.19225,
+    "tolerance": 0.0355572144578284,
+    "kind": "monte carlo",
+    "abs_diff": 0.0045,
+    "match": true
+  },
+  {
+    "metric": "peeking: Bonferroni-corrected peeks",
+    "python": 0.025,
+    "r": 0.0225,
+    "tolerance": 0.0139642400437689,
+    "kind": "monte carlo",
+    "abs_diff": 0.0025,
+    "match": true
+  }
+]

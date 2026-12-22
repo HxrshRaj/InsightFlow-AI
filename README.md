@@ -285,3 +285,15 @@ See [`xai_uncertainty/`](xai_uncertainty/README.md), an installable module run o
   at a 90% target, and entropy flags errors with AUROC 0.84-0.86. Coverage is 88% for men and 95% for women.
 - **TabPFN v2 baseline**: with 3,000 training rows it matches GBM and the MLP on accuracy and is better calibrated, but
   GBM trained on the full split is 1.9 points more accurate.
+
+## Fraud, credit risk and drift
+
+See [`fraud_risk/`](fraud_risk/README.md): card-fraud models with a time-based split, PR-AUC, cost-based thresholds, calibration and SHAP reason
+codes; GBM vs GCN vs GraphSAGE on the Elliptic Bitcoin graph; a credit scorecard with group fairness checks; and a PSI drift monitor.
+
+- **Card fraud (ULB):** gradient boosting reaches PR-AUC 0.799 ± 0.007, against 0.695 for logistic regression. Class weights, undersampling and focal
+  loss did not beat leaving the imbalance alone.
+- **Graph (Elliptic):** neighbour averages lift the boosted trees from F1 0.724 to 0.769, but neither GNN beat a plain neural network, and every
+  model fails after a dark market closes at step 43. The PSI monitor did not detect that failure.
+- **Credit (German Credit):** good applicants aged 25 or under are approved less often (gap −0.118 ± 0.097), and per-group thresholds did not fix it
+  reliably. See the [responsible-AI note](fraud_risk/RESPONSIBLE_AI.md).

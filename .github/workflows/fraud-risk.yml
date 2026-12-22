@@ -1,0 +1,18 @@
+name: fraud-risk
+on:
+  push:
+    paths: ["fraud_risk/**", "fairness_ab/**", ".github/workflows/fraud-risk.yml"]
+  pull_request:
+    paths: ["fraud_risk/**", "fairness_ab/**", ".github/workflows/fraud-risk.yml"]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r fraud_risk/requirements.txt
+      - run: bash fraud_risk/download.sh german
+      - run: python -m pytest fraud_risk/tests -q
+      - name: credit scorecard end to end on the real German Credit data
+        run: python -m fraud_risk.credit

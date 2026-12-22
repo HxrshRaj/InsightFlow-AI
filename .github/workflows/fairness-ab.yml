@@ -16,3 +16,28 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y r-base-core
       - name: R cross-check of the A/B statistics
         run: Rscript fairness_ab/r/verify_ab.R
+
+  r-markdown:
+    name: R Markdown reproduction (tidyverse) - Python vs R
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: { use-public-rspm: true }
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
+            any::rmarkdown
+            any::knitr
+            any::jsonlite
+      - name: Render (fails if any Python-vs-R check does not match)
+        run: Rscript -e 'rmarkdown::render("fairness_ab/r/ab_reproduction.Rmd")'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ab-reproduction-report
+          path: |
+            fairness_ab/r/ab_reproduction.md
+            fairness_ab/r/ab_reproduction_files/
+            fairness_ab/r/r_results.json

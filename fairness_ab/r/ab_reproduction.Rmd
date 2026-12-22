@@ -1,0 +1,179 @@
+---
+title: "A/B testing toolkit: reproduced in R (tidyverse)"
+output:
+  github_document:
+    toc: false
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 7, fig.height = 3.6, dpi = 120)
+suppressPackageStartupMessages(library(tidyverse))
+library(jsonlite)
+here <- function(...) file.path("..", ...)  # this file lives in fairness_ab/r/
+```
+
+This report re-implements every number in `fairness_ab/results/ab_results.json` (produced by the Python toolkit, `fairness_ab/ab.py`) independently in R with the tidyverse, and checks each one against Python with a stated tolerance. If any check fails, rendering stops with an error, so a rendered copy of this report means everything matched.
+
+* **Deterministic results** (z-test, confidence interval, sample sizes, accuracies, McNemar) must match to floating-point precision.
+* **Monte Carlo results** (bootstrap CI, peeking simulation) use R's own random numbers, which can't reproduce NumPy's draws, so they must agree **within Monte Carlo error**. The tolerance is written next to each check.
+
+The per-row model predictions come from `python -m fairness_ab.export_predictions`, which uses the same split, features and models as `ab.py`. R re-derives everything from those rows.
+
+```{r load}
+py <- read_json(here("results", "ab_results.json"))
+preds <- read_csv(here("results", "offline_predictions.csv"), col_types = "iii")
+checks <- tibble(metric = character(), python = double(), r = double(), tolerance = double(), kind = character())
+add_check <- function(metric, python, r, tolerance, kind = "exact") {
+  checks <<- add_row(checks, metric = metric, python = python, r = r, tolerance = tolerance, kind = kind)
+}
+glimpse(preds)
+```
+
+## 1. Two-proportion z-test (480/4000 vs 540/4000)
+
+```{r ztest}
+two_proportion_ztest <- function(x1, n1, x2, n2, alpha = 0.05) {
+  tibble(p1 = x1 / n1, p2 = x2 / n2) |>
+    mutate(pooled = (x1 + x2) / (n1 + n2),
+           se0    = sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2)),
+           diff   = p2 - p1,
+           z      = diff / se0,
+           p_value = 2 * (1 - pnorm(abs(z))),
+           se     = sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2),
+           ci_low = diff - qnorm(1 - alpha / 2) * se,
+           ci_high = diff + qnorm(1 - alpha / 2) * se)
+}
+zt <- two_proportion_ztest(480, 4000, 540, 4000)
+zt |> select(p1, p2, diff, z, p_value, ci_low, ci_high)
+
+pz <- py$z_test_example
+add_check("z-test: difference", pz$diff, zt$diff, 1e-12)
+add_check("z-test: z", pz$z, zt$z, 1e-12)
+add_check("z-test: p-value", pz$p_value, zt$p_value, 1e-12)
+add_check("z-test: 95% CI low", pz$ci[[1]], zt$ci_low, 1e-12)
+add_check("z-test: 95% CI high", pz$ci[[2]], zt$ci_high, 1e-12)
+
+# Same test via base R's prop.test (chi-square without continuity correction = z^2).
+pt <- prop.test(c(540, 480), c(4000, 4000), correct = FALSE)
+add_check("z-test: p-value via prop.test", pz$p_value, pt$p.value, 1e-9)
+```
+
+## 2. Sample size per arm (baseline 10%, α = 0.05, power 0.8)
+
+```{r samplesize}
+sample_size_per_arm <- function(p_base, mde, alpha = 0.05, power = 0.8) {
+  p2 <- p_base + mde
+  pbar <- (p_base + p2) / 2
+  num <- (qnorm(1 - alpha / 2) * sqrt(2 * pbar * (1 - pbar)) +
+          qnorm(power) * sqrt(p_base * (1 - p_base) + p2 * (1 - p2)))^2
+  ceiling(num / mde^2)
+}
+ss <- tibble(mde = c(0.01, 0.02)) |>
+  mutate(r_formula = map_dbl(mde, \(d) sample_size_per_arm(0.10, d)),
+         r_power_prop_test = map_dbl(mde, \(d) ceiling(power.prop.test(p1 = 0.10, p2 = 0.10 + d, power = 0.8)$n)),
+         python = c(py$sample_size_per_arm$`baseline_10pct_detect_+1pt`, py$sample_size_per_arm$`baseline_10pct_detect_+2pt`))
+ss
+add_check("sample size, +1 pt", ss$python[1], ss$r_formula[1], 0)
+add_check("sample size, +2 pt", ss$python[2], ss$r_formula[2], 0)
+```
+
+`power.prop.test` uses a slightly different variance formula, so it is shown for reference only. Same formula, same answer.
+
+## 3. Offline model comparison (logistic regression A vs gradient boosting B, UCI Adult test set)
+
+```{r offline}
+po <- py$offline_model_comparison
+acc <- preds |>
+  summarise(rows = n(), acc_a = mean(y == pred_a), acc_b = mean(y == pred_b),
+            a_right_b_wrong = sum(pred_a == y & pred_b != y),
+            a_wrong_b_right = sum(pred_a != y & pred_b == y))
+acc
+mcnemar_p <- binom.test(acc$a_wrong_b_right, acc$a_wrong_b_right + acc$a_right_b_wrong, p = 0.5)$p.value
+
+add_check("test rows", po$test_rows, acc$rows, 0)
+add_check("accuracy A (logreg)", po$acc_A_logreg, acc$acc_a, 1e-12)
+add_check("accuracy B (gradient boosting)", po$acc_B_gradient_boosting, acc$acc_b, 1e-12)
+add_check("observed accuracy difference", po$accuracy_diff_B_minus_A$observed_diff, acc$acc_b - acc$acc_a, 1e-12)
+add_check("McNemar: A right, B wrong", po$mcnemar$A_right_B_wrong, acc$a_right_b_wrong, 0)
+add_check("McNemar: A wrong, B right", po$mcnemar$A_wrong_B_right, acc$a_wrong_b_right, 0)
+add_check("McNemar exact p-value (log10)", log10(po$mcnemar$p_value), log10(mcnemar_p), 1e-6)
+```
+
+### Paired bootstrap of the accuracy difference (2,000 resamples)
+
+Every resample uses the *same* rows for both models (paired), as in `ab.py`. Percentiles use type 7, which is NumPy's default linear interpolation.
+
+```{r bootstrap}
+set.seed(20261222)
+n <- nrow(preds)
+correct_a <- preds$y == preds$pred_a
+correct_b <- preds$y == preds$pred_b
+boot <- tibble(i = 1:2000) |>
+  mutate(diff = map_dbl(i, \(i) { idx <- sample.int(n, n, replace = TRUE); mean(correct_b[idx]) - mean(correct_a[idx]) }))
+ci <- quantile(boot$diff, c(0.025, 0.975), type = 7)
+ci
+# Monte Carlo tolerance: the bootstrap SD is about 0.002, and a 2.5th/97.5th percentile from
+# 2,000 resamples moves by about 0.0003 between seeds; 0.001 (0.1 accuracy points) is well clear of that.
+add_check("bootstrap 95% CI low", po$accuracy_diff_B_minus_A$ci95[[1]], ci[[1]], 0.001, "monte carlo")
+add_check("bootstrap 95% CI high", po$accuracy_diff_B_minus_A$ci95[[2]], ci[[2]], 0.001, "monte carlo")
+
+ggplot(boot, aes(diff * 100)) +
+  geom_histogram(bins = 40, fill = "#257de0", colour = "white") +
+  geom_vline(xintercept = c(ci[[1]], ci[[2]]) * 100, linetype = "dashed") +
+  geom_vline(xintercept = unlist(po$accuracy_diff_B_minus_A$ci95) * 100, colour = "#f47230") +
+  labs(title = "Paired bootstrap: accuracy B - A (R draws)",
+       subtitle = "dashed = R 95% CI, orange = Python 95% CI", x = "accuracy difference (points)", y = "resamples") +
+  theme_minimal()
+```
+
+## 4. Peeking simulation (A/A tests, 4,000 simulations, 10 looks, 4,000 users per arm)
+
+Both arms have the same true 10% rate, so every "significant" result is a false positive.
+
+```{r peeking}
+set.seed(7)
+looks <- 10; n_total <- 4000; alpha <- 0.05
+checkpoints <- as.integer(seq(n_total / looks, n_total, length.out = looks))
+one_sim <- function() {
+  a <- cumsum(runif(n_total) < 0.1)[checkpoints]
+  b <- cumsum(runif(n_total) < 0.1)[checkpoints]
+  pooled <- (a + b) / (2 * checkpoints)
+  se0 <- sqrt(pooled * (1 - pooled) * (2 / checkpoints))
+  z <- ifelse(se0 > 0, (b - a) / checkpoints / se0, 0)
+  p <- 2 * (1 - pnorm(abs(z)))
+  c(single_look = p[looks] < alpha, peek_any = min(p) < alpha, peek_bonferroni = min(p) < alpha / looks)
+}
+sims <- map(1:4000, \(i) one_sim()) |> do.call(what = rbind)
+peek <- tibble(rule = c("single look at the end", "stop at first p < 0.05", "Bonferroni-corrected peeks"),
+               r = colMeans(sims),
+               python = c(py$peeking_simulation_A_vs_A$single_look, py$peeking_simulation_A_vs_A$`peek_any_p<0.05`,
+                          py$peeking_simulation_A_vs_A$peek_bonferroni)) |>
+  mutate(mc_se = sqrt(python * (1 - python) / 4000 * 2))  # SE of a difference of two independent 4,000-sim estimates
+peek
+# Tolerance: 4 standard errors of the difference between two independent simulation runs.
+pwalk(peek, \(rule, r, python, mc_se) add_check(paste("peeking:", rule), python, r, 4 * mc_se, "monte carlo"))
+
+peek |>
+  pivot_longer(c(r, python), names_to = "implementation", values_to = "rate") |>
+  ggplot(aes(rate * 100, fct_rev(rule), colour = implementation)) +
+  geom_vline(xintercept = 5, colour = "grey60") +
+  geom_point(size = 3) +
+  scale_colour_manual(values = c(python = "#f47230", r = "#257de0")) +
+  labs(title = "False-positive rate of an A/A test", x = "% of simulations declared significant", y = NULL,
+       subtitle = "grey line = the 5% a single look is designed to give") +
+  theme_minimal()
+```
+
+## Result: every number, Python vs R
+
+```{r summary}
+result <- checks |> mutate(abs_diff = abs(python - r), match = abs_diff <= tolerance)
+knitr::kable(result, digits = 10)
+write_json(result, "r_results.json", digits = NA, pretty = TRUE)
+cat(sprintf("%d of %d checks match.\n", sum(result$match), nrow(result)))
+stopifnot(all(result$match))
+```
+
+```{r session}
+sessionInfo()
+```

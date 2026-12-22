@@ -270,7 +270,7 @@ See [`fairness_ab/`](fairness_ab/README.md): a bias audit with two from-scratch 
 
 ## BI dashboard (MicroLearn product analytics, simulated data)
 
-A Looker Studio dashboard built on the MicroLearn product-analytics extracts ([data](https://github.com/HxrshRaj/microlearn/tree/main/analysis/data/bi), [build guide](https://github.com/HxrshRaj/microlearn/blob/main/docs/analytics/bi-dashboard.md)). **The data is SIMULATED** (600 synthetic learners). **Dashboard link: not published yet**, since it has to be created from the owner's Google account. It will be linked here once it's live.
+A Data Studio (formerly Looker Studio, free) dashboard built on the MicroLearn product-analytics extracts ([data](https://github.com/HxrshRaj/microlearn/tree/main/analysis/data/bi), [build guide](https://github.com/HxrshRaj/microlearn/blob/main/docs/analytics/bi-dashboard.md)). **The data is SIMULATED** (600 synthetic learners). **Dashboard (view-only): [MicroLearn, SIMULATED data in Data Studio](https://datastudio.google.com/reporting/84d631ef-d9de-42a6-86a0-391ad86893ba).** The funnel (500 / 493 / 476 / 98), day-1 retention (0.32), weekly cohort heatmap and XP-rule A/B averages (6.21 vs 5.36) shown there were checked against the CSVs.
 
 See also [`unsup_loss/`](unsup_loss/README.md): PCA, k-means with stability checks, autoencoder vs IsolationForest anomaly detection, and a PyTorch loss-function comparison.
 
